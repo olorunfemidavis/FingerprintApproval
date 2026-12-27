@@ -15,13 +15,15 @@ Other commands go through Antigravity's normal checks.
 
 ## Install
 
-You need Windows 11 with Windows Hello set up. Copy this folder to:
+You need Windows 11, [Windows Hello](https://support.microsoft.com/windows/configure-windows-hello-dae28983-8242-bb2a-d3d1-87c9d265a5f0) and Git. Run this in PowerShell:
 
-```
-%USERPROFILE%\.gemini\config\plugins\fingerprint-approval
+```powershell
+git clone https://github.com/olorunfemidavis/FingerprintApproval "$HOME\.gemini\config\plugins\fingerprint-approval"
 ```
 
-Then restart Antigravity.
+Then restart Antigravity. To remove the plugin, delete that folder.
+
+To see the prompt without Antigravity, run `try-it.ps1`. It uses a pretend command, so nothing is deleted.
 
 ## Choose what is risky
 
@@ -32,7 +34,12 @@ Edit `risky-commands.txt`. Each line is a regular expression.
 - It checks terminal commands only. It doesn't check file edits or other tools.
 - It looks at the command's text. A script with a harmless name can still do something risky.
 - Antigravity lets a command run if a hook can't start or times out. The program blocks when something goes wrong inside it, but it can't help if it's missing or removed.
+- The short prompt shows the command, but not the folder it runs in.
 - Use it as an extra check, not as your only protection.
+
+## It only asks for a PIN
+
+Windows chooses between face, fingerprint and PIN. If it keeps asking for your PIN, lock your PC with **Windows + L**, sign in with your PIN, then try again.
 
 ## Build and test
 
