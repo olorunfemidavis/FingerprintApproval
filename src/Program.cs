@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
@@ -14,7 +15,9 @@ namespace FingerprintApproval;
 internal static class Program
 {
     // Must stay below the timeout in hooks.json: Antigravity lets the command run if a hook times out.
-    private const int DefaultSeconds = 100;
+    private const int DefaultSeconds = 90;
+    private const int HardStopSeconds = 10;
+    private static int _answered;
 
     [STAThread]
     private static int Main(string[] args)
@@ -30,9 +33,18 @@ internal static class Program
             (decision, reason) = ("deny", "Fingerprint Approval could not check this command: " + ex.Message);
         }
 
+        Answer(decision, reason);
+        return 0;
+    }
+
+    /// <summary>Writes the decision. Only the first answer counts.</summary>
+    private static void Answer(string decision, string reason)
+    {
+        if (Interlocked.Exchange(ref _answered, 1) != 0)
+            Thread.Sleep(Timeout.Infinite); // The hard stop has answered and is closing the program.
         Console.Out.Write(new JavaScriptSerializer().Serialize(
             new Dictionary<string, string> { ["decision"] = decision, ["reason"] = reason }));
-        return 0;
+        Console.Out.Flush();
     }
 
     private static (string, string) Decide(string[] args)
@@ -55,6 +67,13 @@ internal static class Program
             return ("deny", "Risky (check only).");
 
         int seconds = args.Length > 0 && int.TryParse(args[0], out int s) && s > 0 ? Math.Min(s, DefaultSeconds) : DefaultSeconds;
+
+        // If Windows Hello gets stuck, block the command before Antigravity's own time limit lets it run.
+        using var hardStop = new System.Threading.Timer(_ =>
+        {
+            Answer("deny", "Windows Hello did not close in time.");
+            Environment.Exit(0);
+        }, null, TimeSpan.FromSeconds(seconds + HardStopSeconds), Timeout.InfiniteTimeSpan);
 
         Application.EnableVisualStyles();
         using var window = new ApprovalWindow(command!, input!.cwd ?? "", seconds);
