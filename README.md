@@ -2,7 +2,7 @@
 
 An Antigravity plugin for Windows. Before the AI agent runs a risky command, such as deleting files or pushing to GitHub, Windows Hello asks for your fingerprint, face or PIN.
 
-![The window for long commands, with Block and Continue buttons](images/approval-window.png)
+![Windows Hello asking for a fingerprint, with the command shown in the prompt](images/windows-hello.png)
 
 ## How it works
 
@@ -10,6 +10,10 @@ An Antigravity plugin for Windows. Before the AI agent runs a risky command, suc
 2. The plugin checks it against `risky-commands.txt`.
 3. If it matches, Windows Hello shows the command and asks for you. A command that is too long for that prompt opens in its own window first, so you can read all of it.
 4. If you approve, it runs. If you cancel, close the prompt or don't answer within 90 seconds, it's blocked.
+
+This is the window for long commands:
+
+![The window for long commands, with Block and Continue buttons](images/approval-window.png)
 
 Other commands go through Antigravity's normal checks.
 
