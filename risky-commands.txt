@@ -1,0 +1,41 @@
+# One pattern per line (.NET regular expression, upper and lower case treated the same).
+# A command that matches any line needs your fingerprint. Lines starting with # are ignored.
+
+# Deleting files, folders or disks
+(?<![\w.-])(rm|rmdir|rd|del|erase|unlink|shred|ri|Remove-Item|Clear-Content|Clear-RecycleBin)(\.exe)?(?=\s|$)
+(?<![\w.-])format(\.com)?\s+[a-z]:
+\b(diskpart|Format-Volume|Clear-Disk|Remove-Partition)\b
+\bfind\b.*\s-delete\b
+\brobocopy\b.*\s/(mir|purge)\b
+\.Delete\(
+
+# Git commands that lose work or publish it
+\bgit\b.*\b(push|clean|filter-branch|filter-repo)\b
+\bgit\b.*\breset\b.*--hard\b
+\bgit\b.*\b(checkout|restore)\b.*\s(--|\.)(\s|$)
+\bgit\b.*\bbranch\b.*\s(-d|--delete)\b
+\bgit\b.*\bstash\b.*\b(drop|clear)\b
+\bgh\b.*\b(delete|merge|archive)\b
+
+# Publishing and deploying
+\b(npm|pnpm|yarn)\b.*\b(publish|unpublish)\b
+\bnuget\b.*\b(push|delete)\b
+\bfirebase\b.*\b(deploy|delete)\b
+\b(gcloud|gsutil|bq|az|aws|kubectl|terraform)\b.*\b(delete|destroy|deploy|apply|rm|rb)\b
+\bdocker\b.*\s(prune|rm|rmi|push)(\s|$)
+
+# Databases
+\b(drop|truncate)\s+(table|database|schema|collection)\b
+\bdelete\s+from\b
+
+# Windows settings, users and power
+\breg(\.exe)?\s+(add|delete|import)\b
+\b(Set|New|Remove)-ItemProperty\b
+\b(shutdown|Restart-Computer|Stop-Computer|bcdedit|icacls|takeown|schtasks|Set-ExecutionPolicy)\b
+\bnet(\.exe)?\s+(user|localgroup)\b
+\b(runas|sudo)\b
+
+# Running downloaded or hidden code
+\b(iex|Invoke-Expression)\b
+\b(curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b.*\|\s*(sh|bash|iex|python|node|powershell|pwsh)\b
+\b(powershell|pwsh)(\.exe)?\b.*\s-e(c|nc|ncodedcommand)?\s

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "fingerprint-approval",
+  "displayName": "Fingerprint Approval",
+  "version": "0.1.0",
+  "description": "Asks for your fingerprint, face or PIN with Windows Hello before the agent runs a risky command."
+}
