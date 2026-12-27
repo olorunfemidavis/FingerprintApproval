@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Fingerprint inside a shield">
+  <path fill="#0f766e" d="M64 5 L109 20 Q113 21.500 113 26 V62 C113 92 93 113 64 123 C35 113 15 92 15 62 V26 Q15 21.500 19 20 Z"/>
+  <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round">
+    <path d="M35 74 V60 A29 29 0 0 1 81 36.500"/>
+    <path d="M89 45.500 A29 29 0 0 1 93 60 V74"/>
+    <path d="M44.500 88 C46 80 45.500 70 45.500 60 A18.500 18.500 0 0 1 82.500 60 V70"/>
+    <path d="M82 81 C81.500 85 81 88 80 91"/>
+    <path d="M54 97 C56.500 86 56 72 56 60 A8 8 0 0 1 72 60 C72 76 71.500 88 68.500 100"/>
+  </g>
+</svg>
